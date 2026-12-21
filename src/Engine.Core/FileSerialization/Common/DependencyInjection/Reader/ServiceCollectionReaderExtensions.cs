@@ -24,7 +24,7 @@ internal static class ServiceCollectionReaderExtensions
             .With(options.IntegrityValidator?.Descriptor)
             .SkipPreRegistrationValidation(options.ShouldSkipPreRegistrationValidation);
 
-        if (builder.GetIsEmpty())
+        if (builder.IsEmpty)
             return serviceCollection.AddReader<TService, TReader>();
 
         return serviceCollection.AddDecoratedScoped(builder);

@@ -3,7 +3,7 @@ using TabAmp.Shared.Decorator.Fluent.Descriptor;
 
 namespace TabAmp.Shared.Decorator.Fluent.Extensions;
 
-public static class ServiceDecoratorDescriptorChainFluentBuilderMethodsExtensions
+public static class ServiceDecoratorDescriptorChainFluentBuilderExtensions
 {
     public static ServiceDecoratorDescriptorChainFluentBuilder<TService, TImplementation> With<TService, TImplementation>(
         this ServiceDecoratorDescriptorChainFluentBuilder<TService, TImplementation> builder,
@@ -27,4 +27,17 @@ public static class ServiceDecoratorDescriptorChainFluentBuilderMethodsExtension
         this ServiceDecoratorDescriptorChainFluentBuilder<TService, TImplementation> builder)
         where TService : class
         where TImplementation : class, TService => builder.BuildDescriptorChain();
+
+    extension<TService, TImplementation>(ServiceDecoratorDescriptorChainFluentBuilder<TService, TImplementation> builder)
+        where TService : class
+        where TImplementation : class, TService
+    {
+        public bool IsDisposableContainerAllowed => builder.IsDisposableContainerAllowed;
+
+        public bool UsePreRegistrationValidation => builder.UsePreRegistrationValidation;
+
+        public bool IsEmpty => builder.IsEmpty;
+
+        public bool UseStandaloneImplementationService => builder.UseStandaloneImplementationService;
+    }
 }
