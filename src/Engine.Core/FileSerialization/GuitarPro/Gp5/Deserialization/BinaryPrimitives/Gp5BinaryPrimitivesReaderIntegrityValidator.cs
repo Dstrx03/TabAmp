@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading.Tasks;
 using TabAmp.Engine.Core.FileSerialization.Common.Exceptions.IntegrityValidation;
 using TabAmp.Engine.Core.FileSerialization.GuitarPro.Gp5.Models.BinaryPrimitives;
 
@@ -41,6 +42,9 @@ internal class Gp5BinaryPrimitivesReaderIntegrityValidator : IGp5BinaryPrimitive
 
         return boolWrapper;
     }
+
+    public ValueTask<TFlag> ReadFlag<TFlag>() where TFlag : struct, Enum =>
+        _primitivesReader.ReadFlag<TFlag>();
 
     public async ValueTask<Gp5Color> ReadColorAsync()
     {
