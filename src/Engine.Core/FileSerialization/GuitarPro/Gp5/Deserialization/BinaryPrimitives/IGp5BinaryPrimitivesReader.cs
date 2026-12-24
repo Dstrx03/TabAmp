@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading.Tasks;
 using TabAmp.Engine.Core.FileSerialization.GuitarPro.Gp5.Models.BinaryPrimitives;
 
 namespace TabAmp.Engine.Core.FileSerialization.GuitarPro.Gp5.Deserialization.BinaryPrimitives;
@@ -12,5 +13,6 @@ internal interface IGp5BinaryPrimitivesReader
     ValueTask<float> ReadFloatAsync();
     ValueTask<double> ReadDoubleAsync();
     ValueTask<Gp5Bool> ReadBoolAsync();
+    ValueTask<TFlag> ReadFlag<TFlag>() where TFlag : struct, Enum;
     ValueTask<Gp5Color> ReadColorAsync();
 }
