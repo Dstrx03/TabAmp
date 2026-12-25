@@ -13,6 +13,6 @@ internal interface IGp5BinaryPrimitivesReader
     ValueTask<float> ReadFloatAsync();
     ValueTask<double> ReadDoubleAsync();
     ValueTask<Gp5Bool> ReadBoolAsync();
-    ValueTask<TFlag> ReadFlag<TFlag>() where TFlag : struct, Enum;
+    ValueTask<TFlag> ReadFlagAsync<TFlag>() where TFlag : struct, Enum;
     ValueTask<Gp5Color> ReadColorAsync();
 }

@@ -44,7 +44,7 @@ internal class Gp5BinaryPrimitivesReader : IGp5BinaryPrimitivesReader
     public ValueTask<Gp5Bool> ReadBoolAsync() =>
         _fileReader.ReadBytesAsync(ByteSize, ConvertToBool);
 
-    public async ValueTask<TFlag> ReadFlag<TFlag>() where TFlag : struct, Enum
+    public async ValueTask<TFlag> ReadFlagAsync<TFlag>() where TFlag : struct, Enum
     {
         throw new NotImplementedException("TODO: generic flag reading");
         var c = Unsafe.SizeOf<TFlag>() == sizeof(int);

@@ -43,8 +43,8 @@ internal class Gp5BinaryPrimitivesReaderIntegrityValidator : IGp5BinaryPrimitive
         return boolWrapper;
     }
 
-    public ValueTask<TFlag> ReadFlag<TFlag>() where TFlag : struct, Enum =>
-        _primitivesReader.ReadFlag<TFlag>();
+    public ValueTask<TFlag> ReadFlagAsync<TFlag>() where TFlag : struct, Enum =>
+        _primitivesReader.ReadFlagAsync<TFlag>();
 
     public async ValueTask<Gp5Color> ReadColorAsync()
     {
