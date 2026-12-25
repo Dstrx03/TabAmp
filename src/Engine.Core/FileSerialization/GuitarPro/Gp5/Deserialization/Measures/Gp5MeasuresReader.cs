@@ -88,7 +88,7 @@ internal class Gp5MeasuresReader : IGp5MeasuresReader
 
     public async ValueTask<Gp5Beat> ReadBeatAsync(Func<Gp5Beat, ValueTask> readNotesAsync)
     {
-        var primaryFlags = (Gp5Beat.Primary)await _primitivesReader.ReadByteAsync();
+        var primaryFlags = await _primitivesReader.ReadFlagAsync<Gp5Beat.Primary>();
         var beat = new Gp5Beat
         {
             PrimaryFlags = primaryFlags,
@@ -114,13 +114,13 @@ internal class Gp5MeasuresReader : IGp5MeasuresReader
         if (primaryFlags.HasFlag(Gp5Beat.Primary.HasMixTable))
             beat.MixTable = await _tracksReader.ReadMixTableAsync();
 
-        beat.NotesPresenceFlags = (Gp5Beat.NotesPresence)await _primitivesReader.ReadByteAsync();
+        beat.NotesPresenceFlags = await _primitivesReader.ReadFlagAsync<Gp5Beat.NotesPresence>();
 
         await readNotesAsync(beat);
 
         // throw new NotImplementedException("TODO: complete beat reading, test flags.");
 
-        beat.SecondaryFlags = (Gp5Beat.Secondary)await _primitivesReader.ReadShortAsync();
+        beat.SecondaryFlags = await _primitivesReader.ReadFlagAsync<Gp5Beat.Secondary>();
 
         if (beat.SecondaryFlags.HasFlag(Gp5Beat.Secondary.BreakSecondary_TODO))
         {
