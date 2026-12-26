@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using TabAmp.Engine.Core.FileSerialization.Common.Components.IO.Serial;
@@ -44,15 +45,17 @@ internal class Gp5BinaryPrimitivesReader : IGp5BinaryPrimitivesReader
     public ValueTask<Gp5Bool> ReadBoolAsync() =>
         _fileReader.ReadBytesAsync(ByteSize, ConvertToBool);
 
-    public async ValueTask<TFlag> ReadFlagAsync<TFlag>() where TFlag : struct, Enum
+    public ValueTask<TFlag> ReadFlagAsync<TFlag>() where TFlag : struct, Enum =>
+        Unsafe.SizeOf<TFlag>() switch
+        {
+            ByteSize => ReadByteFlagAsync<TFlag>(),
+            _ => throw new UnreachableException()
+        };
+
+    private async ValueTask<TFlag> ReadByteFlagAsync<TFlag>() where TFlag : struct, Enum
     {
-        throw new NotImplementedException("TODO: generic flag reading");
-        var c = Unsafe.SizeOf<TFlag>() == sizeof(int);
-        if (!c) throw null;
-        var v = await _fileReader.ReadBytesAsync(IntSize, ConvertToInt);
-        v = await ReadIntAsync();
-        var r = Unsafe.As<int, TFlag>(ref v);
-        return r;
+        var flagValue = await ReadByteAsync();
+        return Unsafe.As<byte, TFlag>(ref flagValue);
     }
 
     public ValueTask<Gp5Color> ReadColorAsync() =>
